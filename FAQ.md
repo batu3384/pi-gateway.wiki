@@ -8,9 +8,9 @@
 
 Yes. LAN access via `*.home` + mkcert. Tailscale is optional (`docs/TAILSCALE.md`).
 
-## Why is Forgejo down but DNS works?
+## Why are apps down but DNS works?
 
-**Degraded mode** — SSD missing or unhealthy. Core-dns (Unbound + AdGuard) stays on SD; app containers stop. See [Troubleshooting](Troubleshooting).
+**Degraded mode** — SSD missing or unhealthy. Core-dns (Unbound + AdGuard) stays on SD; app containers (n8n, …) stop. See [Troubleshooting](Troubleshooting.md).
 
 ## Is JMicron USB SSD reliable on Pi 4?
 
@@ -18,7 +18,7 @@ Often **no** for 24/7 (`152d:0583`). Software recovery helps; ASMedia adapter is
 
 ## Where are secrets?
 
-`.env` on Pi and Mac clone — **never committed**. See [Security](Security).
+`.env` on Pi and Mac clone — **never committed**. See [Security](Security.md).
 
 ## How do I update the stack?
 
@@ -42,7 +42,7 @@ Daily Restic on SSD; offsite via `make backup-pull` / B2/R2 (`docs/adr/004-backu
 
 ## Unified login?
 
-Default `UNIFIED_LOGIN=true` — `AGH_ADMIN_*` passwords sync to Dozzle, Kuma, Forgejo, Syncthing via deploy.
+Default `UNIFIED_LOGIN=true` — `AGH_ADMIN_*` passwords sync to Dozzle, Kuma, NetAlertX via deploy.
 
 ## Wiki vs repo docs?
 
@@ -50,4 +50,4 @@ Wiki = operator overview. Deep reference (`ENV.md`, ADRs, runbooks) stays in git
 
 ## Roadmap?
 
-See [Roadmap](Roadmap) — not duplicated here.
+See [Roadmap](Roadmap.md) — not duplicated here.

@@ -5,7 +5,7 @@ Single-node home DNS + dev server on Raspberry Pi 4B. Infrastructure-as-code: re
 ## Design goals
 
 - Zero manual AdGuard/Unbound edits after deploy
-- Self-healing stack (`recover-stack.sh`, healthchecks, optional autoheal)
+- Self-healing stack (`recover-stack.sh`, healthchecks)
 - **Hybrid storage** — SD root, SSD data; degraded mode keeps DNS alive
 - TLS on by default (`ENABLE_TLS=true`)
 - Offsite backup SLA (`make backup-pull`, Restic)
@@ -13,17 +13,16 @@ Single-node home DNS + dev server on Raspberry Pi 4B. Infrastructure-as-code: re
 ## Traffic flow
 
 ```
-Client DNS query
+Client DHCP (modem)
+  DNS1=Pi .112 | DNS2=.1 (ZTE inject) | IPv6 RDNSS fe80::1
+       │                │
+       ▼                ▼
+ AdGuard :53      Modem INPUT :53 (aynı L2 — Pi gormez)
        │
-       ▼
- AdGuard Home (:53, host network)
-       │ blocklists + rewrites
-       ▼
- Unbound (:5335, recursive)
-       │
-       ▼
- Internet
+ Unbound :5335 DoT :853  (WAN dest:53 drop)
 ```
+
+Pi gateway değil. Kutu/elle DNS yoksa tavan: availability-first, block best-effort. Detay: repo `docs/ARCHITECTURE.md`.
 
 HTTP(S) panels: **Caddy** terminates TLS for `*.home` → Docker services.
 
@@ -33,9 +32,9 @@ HTTP(S) panels: **Caddy** terminates TLS for `*.home` → Docker services.
 |------|----------|------|
 | **dns-core** | unbound, adguard | Always up — even SSD degraded |
 | **panels** | caddy, homepage, uptime-kuma, dozzle | `*.home` UI |
-| **automation** | forgejo, syncthing, n8n, redis, netalertx, crowdsec | SSD data (best-effort) |
+| **automation** | n8n, netalertx, crowdsec | SSD data (best-effort) |
 | **monitoring** | prometheus, grafana, node-exporter | Profile `monitoring` |
-| **edge** | cloudflare tunnel, watchtower | Opt-in |
+| **edge** | cloudflare tunnel | Opt-in |
 
 Profiles: `ENABLE_*` in `.env` → `scripts/lib/compose-profiles.sh`.
 

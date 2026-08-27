@@ -1,6 +1,6 @@
 # Pi Gateway Wiki
 
-Production DNS / home-lab gateway for **Raspberry Pi 4B**: AdGuard + Unbound, Caddy, Forgejo, Syncthing, n8n, monitoring — deployed from a Mac with one pipeline.
+Production DNS / home-lab gateway for **Raspberry Pi 4B**: AdGuard + Unbound, Caddy, n8n, monitoring — deployed from a Mac with one pipeline.
 
 **Repo:** [github.com/batu3384/pi-gateway](https://github.com/batu3384/pi-gateway)
 
@@ -8,24 +8,24 @@ Production DNS / home-lab gateway for **Raspberry Pi 4B**: AdGuard + Unbound, Ca
 
 | Topic | Page |
 |-------|------|
-| Install & first boot | [Getting Started](Getting-Started) |
-| Design & traffic flow | [Architecture](Architecture) |
-| SSD / degraded mode | [Troubleshooting](Troubleshooting) |
-| Common questions | [FAQ](FAQ) |
-| Threat model & secrets | [Security](Security) |
-| **Roadmap (Now / Next / Later)** | [Roadmap](Roadmap) |
+| Install & first boot | [Getting Started](Getting-Started.md) |
+| Design & traffic flow | [Architecture](Architecture.md) |
+| SSD / degraded mode | [Troubleshooting](Troubleshooting.md) |
+| Common questions | [FAQ](FAQ.md) |
+| Threat model & secrets | [Security](Security.md) |
+| **Roadmap (Now / Next / Later)** | [Roadmap](Roadmap.md) |
 
 ## Stack (summary)
 
 | Layer | Component |
 |-------|-----------|
 | DNS filter | AdGuard Home |
-| Recursive DNS | Unbound |
+| DNS resolver | Unbound (DoT :853) |
 | Reverse proxy | Caddy (`*.home`) |
 | Dashboard | Homepage + gateway widget |
 | Monitoring | Uptime Kuma, Prometheus, Grafana, systemd health timer |
-| Git / sync / backup | Forgejo, Syncthing, Restic (3-2-1 SLA) |
-| Security | UFW, fail2ban, optional CrowdSec / Tailscale |
+| Backup | Restic (3-2-1 SLA) |
+| Security | UFW, CrowdSec / Tailscale |
 
 ## Useful commands (Mac)
 
@@ -43,4 +43,4 @@ Deep reference stays in git: `docs/adr/`, `docs/ENV.md`, `docs/SSD-INSTALL.md`, 
 ## Report issues
 
 - Bugs / features: [GitHub Issues](https://github.com/batu3384/pi-gateway/issues)
-- Security: [Security](Security) — no public issues for vulns
+- Security: [Security](Security.md) — no public issues for vulns
